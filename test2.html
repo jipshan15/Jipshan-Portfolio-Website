@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jipshan Karki | Creative Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="shortcut icon" href="03.jpeg" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="party_modified.png" type="image/x-icon">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #020617;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: #38bdf8;
+      border-radius: 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: #cbd5e1;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hire-btn {
+      padding: 10px 18px;
+      background: #38bdf8;
+      color: #020617;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+      radial-gradient(circle at top right, rgba(56,189,248,0.25), transparent 30%),
+      radial-gradient(circle at bottom left, rgba(37,99,235,0.2), transparent 30%),
+      #020617;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 50px;
+      align-items: center;
+      padding-top: 120px;
+    }
+
+    .hero-text h3 {
+      color: #38bdf8;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #38bdf8;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      line-height: 1.9;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .primary-btn {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(56,189,248,0.35);
+    }
+
+    .secondary-btn {
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .secondary-btn:hover {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .hero-image {
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 405px;
+      max-width: 100%;
+      border-radius: 30px;
+      border: 5px solid rgba(2, 179, 255, 0.4);
+      box-shadow: 0 0 60px rgba(56,189,248,0.2);
+    }
+
+    .floating-card {
+      position: absolute;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 18px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-one {
+      top: 10%;
+      left: 0;
+    }
+
+    .card-two {
+      bottom: 8%;
+      right: 0;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      max-width: 700px;
+      margin: auto auto 60px;
+      line-height: 1.8;
+    }
+
+    .stats {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-box {
+      background: #0f172a;
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.3s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .stat-box h2 {
+      color: #38bdf8;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .about-grid,
+    .services-grid,
+    .skills-grid,
+    .projects-grid,
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .glass-card {
+      background: rgba(15,23,42,0.8);
+      border-radius: 24px;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .glass-card h3 {
+      margin-bottom: 16px;
+      color: #38bdf8;
+    }
+
+    .glass-card p {
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .skill-item {
+      margin-bottom: 20px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(to right, #38bdf8, #2563eb);
+      border-radius: 20px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      background: #0f172a;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .project-image {
+      height: 220px;
+      background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content p {
+      color: #cbd5e1;
+      margin: 15px 0;
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 8px 14px;
+      border-radius: 40px;
+      background: rgba(56,189,248,0.15);
+      color: #38bdf8;
+      font-size: 0.85rem;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .timeline-item {
+      width: 50%;
+      padding: 20px 40px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+    }
+
+    .timeline-content {
+      background: #0f172a;
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-content h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+    }
+
+    .contact-section {
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 850px;
+      margin: auto;
+      background: #0f172a;
+      padding: 50px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .social-btn {
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      background: #38bdf8;
+      color: #020617;
+      transform: translateY(-5px);
+    }
+
+    footer {
+      padding: 40px 20px;
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width: 900px) {
+      .hero-text h1 {
+        font-size: 2.8rem;
+      }
+
+      .timeline::before {
+        left: 10px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 40px;
+        padding-right: 0;
+        text-align: left !important;
+        left: 0 !important;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      .contact-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">JIPSHAN.</div>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="hire-btn">Hire Me</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div class="hero-text">
+      <h3>WELCOME TO MY PORTFOLIO</h3>
+      <h1>Creative <span>Developer</span> & Future App Creator</h1>
+
+      <p>
+        I build modern websites, creative UI concepts, and mobile app ideas with clean design and smooth user experience.
+        Passionate about web development, Flutter apps, and learning new technologies every day.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary-btn">Explore Projects</a>
+        <a href="#contact" class="btn secondary-btn">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="party.jpeg" alt="Profile Photo">
+
+    
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <div class="stats">
+      <div class="stat-box">
+        <h2>15+</h2>
+        <p>Creative Projects</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>100%</h2>
+        <p>Learning Passion</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Creative Thinking</p>
+      </div>
+
+    
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">
+      A passionate beginner developer from Nepal focused on modern design, web development,
+      app creation, and building meaningful digital experiences.
+    </p>
+
+    <div class="about-grid">
+
+      <div class="glass-card">
+        <h3>👨‍💻 Who Am I?</h3>
+        <p>
+          I am Jipshan Karki, a beginner developer who enjoys building responsive websites,
+          mobile app concepts, and creative UI designs.
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <h3>🎯 My Mission</h3>
+        <p>
+          My mission is to become a professional developer and create apps that solve real-world problems.
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <h3>⚡ What I Love</h3>
+        <p>
+          I love dark modern UI, animations, app interfaces, coding practice, and exploring new technologies.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+
+    <h2 class="section-title">What I Do</h2>
+    <p class="section-subtitle">
+      Services and creative work areas I am currently focused on.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="glass-card">
+        <h3>🌐 Web Development</h3>
+        <p>
+          Responsive modern websites using HTML, CSS, JavaScript, and clean UI principles.
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <h3>📱 App UI Design</h3>
+        <p>
+          Mobile app interface concepts and modern design systems focused on user experience.
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <h3>👨‍💻 App Development</h3>
+        <p>
+          Banners, portfolio concepts, dark theme layouts, and modern creative visuals.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+
+    <h2 class="section-title">Skills & Learning</h2>
+    <p class="section-subtitle">
+      Technologies and tools I am currently learning and practicing.
+    </p>
+
+    <div class="glass-card">
+
+      <div class="skill-item">
+        <div class="skill-head">
+          <span>HTML</span>
+          <span>90%</span>
+        </div>
+        <div class="progress"><span style="width:90%"></span></div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-head">
+          <span>CSS</span>
+          <span>85%</span>
+        </div>
+        <div class="progress"><span style="width:85%"></span></div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-head">
+          <span>JavaScript</span>
+          <span>95%</span>
+        </div>
+        <div class="progress"><span style="width:65%"></span></div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-head">
+          <span>Flutter</span>
+          <span>60%</span>
+        </div>
+        <div class="progress"><span style="width:60%"></span></div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-head">
+          <span>UI/UX Design</span>
+          <span>87%</span>
+        </div>
+        <div class="progress"><span style="width:80%"></span></div>
+      </div>
+
+       <div class="skill-item">
+        <div class="skill-head">
+          <span>Others</span>
+          <span>58%</span>
+        </div>
+        <div class="progress"><span style="width:60%"></span></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">
+      Some creative ideas and projects I am currently working on.
+    </p>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+       <img src="app.jpg" alt="app" srcset="">
+
+        <div class="project-content">
+          <h3>Applications</h3>
+
+          <p>
+            A secure document storage mobile app with PIN protection, folders, image uploads,
+            and user-friendly organization system.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Security</span>
+            <span class="tag">Mobile App</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+       <img src="web.jpg" alt="" srcset="">
+
+        <div class="project-content">
+          <h3>Modern Portfolio Website</h3>
+
+          <p>
+            Personal portfolio website with dark modern design, animations, responsive layout,
+            and interactive sections.
+          </p>
+
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+       <img src="uiiiiiiiiiiii.avif" alt="" srcset="">
+
+        <div class="project-content">
+          <h3>Creative UI Concepts</h3>
+
+          <p>
+            Modern dark-theme UI concepts for apps and websites focused on clean visuals and smooth experience.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Design</span>
+            <span class="tag">Creative</span>
+            <span class="tag">Modern UI</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section id="achievements">
+
+  <!-- Achivement 1 -->
+  <div class="container">
+
+    <h2 class="section-title">Achievements & Certificates</h2>
+
+    <p class="section-subtitle">
+      Courses, learning achievements, and certifications that represent my development journey.
+    </p>
+
+    <div class="projects-grid" >
+
+      <div class="project-card">
+        <div class="project-image">🏆</div>
+        
+        <div class="project-content">
+          <h3>Web Development Certificate</h3>
+
+          <p>
+            Completed beginner-level learning in HTML, CSS, and responsive web design concepts.
+          </p>
+
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </div>
+      </div>
+
+        <!-- Achivement 2 -->
+
+
+      <div class="project-card">
+        <div class="project-image">🎨</div>
+
+        <div class="project-content">
+          <h3>UI/UX Design Learning</h3>
+
+          <p>
+            Learning modern UI/UX principles including wireframes, layouts, typography, and user experience.
+          </p>
+
+          <div class="tags">
+            <span class="tag">UI Design</span>
+            <span class="tag">UX</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+      </div>
+
+        <!-- Achivement 3 -->
+
+
+      <div class="project-card">
+        <div class="project-image">🚀</div>
+
+        <div class="project-content">
+          <h3>Flutter Development Journey</h3>
+
+          <p>
+            Currently learning Flutter app development and building real-world mobile app concepts.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Mobile App</span>
+            <span class="tag">Learning</span>
+          </div>
+        </div>
+      </div>
+x
+    </div>
+
+  </div>
+</section>
+
+
+  <div class="container">
+
+    <h2 class="section-title">My Journey</h2>
+    <p class="section-subtitle">
+      My learning path and development journey.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Started Learning Web Development</h3>
+          <p>
+            Began learning HTML, CSS, and website design concepts.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Created Portfolio Website</h3>
+          <p>
+            Built my personal portfolio to showcase my skills and projects.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Started Flutter Journey</h3>
+          <p>
+            Exploring mobile app development and creating app UI concepts.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Building Docu Safe</h3>
+          <p>
+            Planning and designing a secure document storage app.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <h2 class="section-title">Testimonials</h2>
+    <p class="section-subtitle">
+      Creative feedback section design for a professional portfolio look.
+    </p>
+
+    <div class="testimonial-grid">
+
+      <div class="glass-card testimonial-card">
+        <p>
+          “Creative mindset with modern UI design ideas and strong motivation to learn.”
+        </p>
+      </div>
+
+      <div class="glass-card testimonial-card">
+        <p>
+          “Passionate about building beautiful digital experiences and improving every day.”
+        </p>
+      </div>
+
+      <div class="glass-card testimonial-card">
+        <p>
+          “Focused on clean design, responsiveness, and user-friendly interfaces.”
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container">
+
+    <h2 class="section-title">Let's Build Something Amazing</h2>
+
+    <p class="section-subtitle">
+      Whether you want to collaborate, discuss ideas, or simply connect,
+      I’m always open to creative conversations and opportunities.
+    </p>
+
+    <div class="contact-box">
+
+      <h3 style="font-size:2rem;margin-bottom:20px;color:#38bdf8;">
+        Contact Information
+      </h3>
+
+      <p style="margin-bottom:30px;line-height:1.9;color:#cbd5e1;">
+        I’m currently focused on improving my skills in web development,
+        Flutter app development, and UI/UX design.
+        Feel free to reach out for collaboration, project discussions,
+        learning opportunities, or creative ideas.
+      </p>
+
+      <div class="projects-grid" style="margin-bottom:40px;">
+
+        <div class="glass-card">
+          <h3>📧 Email</h3>
+          <p>jipshankarki1@gmail.com</p>
+        </div>
+
+        <div class="glass-card">
+          <h3>📱 WhatsApp</h3>
+          <p>+977 9765730829</p>
+        </div>
+
+       
+      </div>
+
+      <div class="socials">
+        <a href="https://instagram.com/jipshann.2008" target="_blank" class="social-btn">Instagram</a>
+
+        <a href="mailto:jipshankarki1@gmail.com" class="social-btn">Send Email</a>
+
+        <a href="https://wa.me/9779765730829" target="_blank" class="social-btn">WhatsApp Chat</a>
+
+        <a href="#" class="social-btn">GitHub Profile</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+  <div class="container">
+
+    <h2 class="section-title">Let's Work Together</h2>
+
+    <div class="contact-box">
+
+      <p>
+        Interested in working together, collaborating, or connecting with me?
+        Feel free to message me anytime.
+      </p>
+
+      <div class="socials">
+        <a href="https://instagram.com/jipshann.2008" target="_blank" class="social-btn">Instagram</a>
+
+        <a href="mailto:jipshankarki1@gmail.com" class="social-btn">Email</a>
+
+        <a href="https://wa.me/9779765730829" target="_blank" class="social-btn">WhatsApp</a>
+
+        <a href="https://www.facebook.com/" target="_blank" class="social-btn">Facebook</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>
+    © 2026 Jipshan Karki • Designed & Developed With Passion.
+  </p>
+</footer>
+
+</body>
+</html>
